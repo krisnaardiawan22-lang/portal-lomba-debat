@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Peserta - Debat Nasional 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <header class="topbar dashboard-topbar">
+    <a class="brand" href="index.html" aria-label="Beranda Debat Nasional">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v9H9l-4 4V5Z"/><path d="M9 18h10"/></svg></span>
+      <span><strong>DEBAT</strong><small>NATIONAL</small></span>
+    </a>
+    <button class="login-button" id="logoutButton" type="button">Keluar</button>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-heading">
+      <div>
+        <span class="section-kicker">Area Peserta</span>
+        <h1>Dashboard Tim</h1>
+      </div>
+      <div class="participant-badge"><span>Peserta</span><strong id="participantEmail">peserta@email.com</strong></div>
+    </section>
+
+    <section class="status-grid" aria-label="Ringkasan status">
+      <article><span>Status Pendaftaran</span><strong class="status-approved">Terverifikasi</strong></article>
+      <article><span>Tahap Saat Ini</span><strong>Technical Meeting</strong></article>
+      <article><span>Anggota Tim</span><strong id="teamCount">3 Orang</strong></article>
+    </section>
+
+    <section class="team-panel">
+      <div class="panel-heading">
+        <div><span class="section-kicker">Data Pendaftaran</span><h2>Informasi Tim</h2></div>
+        <a class="primary-button" href="index.html#daftar">Edit Pendaftaran</a>
+      </div>
+
+      <div class="team-table-wrapper">
+        <table class="team-table">
+          <thead>
+            <tr><th>Informasi</th><th>Detail</th><th>Status</th></tr>
+          </thead>
+          <tbody id="teamTableBody">
+            <tr><td>Nama Tim</td><td id="teamName">Belum ada tim terdaftar</td><td><span class="table-status">Lengkap</span></td></tr>
+            <tr><td>Universitas</td><td id="teamUniversity">-</td><td><span class="table-status">Lengkap</span></td></tr>
+            <tr><td>Ketua Tim</td><td id="teamLead">-</td><td><span class="table-status">Lengkap</span></td></tr>
+            <tr><td>Anggota 1</td><td id="member1">-</td><td><span class="table-status">Lengkap</span></td></tr>
+            <tr><td>Anggota 2</td><td id="member2">-</td><td><span class="table-status">Lengkap</span></td></tr>
+            <tr><td>Anggota Cadangan</td><td id="memberReserve">Tidak ada</td><td><span class="table-status optional-status">Opsional</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const session = JSON.parse(sessionStorage.getItem("participantSession") || "null");
+    if (!session?.loggedIn) {
+      window.location.href = "index.html";
+    } else {
+      document.querySelector("#participantEmail").textContent = session.email;
+    }
+
+    const team = JSON.parse(localStorage.getItem("registeredTeam") || "null");
+    if (team) {
+      document.querySelector("#teamName").textContent = team.team || "-";
+      document.querySelector("#teamUniversity").textContent = team.university || "-";
+      document.querySelector("#teamLead").textContent = team.teamLead || "-";
+      document.querySelector("#member1").textContent = team.member1 || "-";
+      document.querySelector("#member2").textContent = team.member2 || "-";
+      document.querySelector("#memberReserve").textContent = team.memberReserve || "Tidak ada";
+    }
+
+    document.querySelector("#logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem("participantSession");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
